@@ -146,7 +146,6 @@ Passed: 46   Failed: 0
 
 The hand-written tests cover ALU edge cases, all six branches (taken and not taken, signed and unsigned, forwards and backwards), `jal`/`jalr`/`lui`/`auipc` link values, and loads and stores of every width at every byte position. `programs.c` is a GCC-compiled C program covering recursive Fibonacci, bubble sort, in-place string reversal and shift-and-add multiplication. It exercises the stack, calls and returns, and byte accesses.
 
-Two official tests are skipped because they are outside RV32I: `fence_i` needs Zifencei, and `ma_data` uses misaligned accesses.
 
 Memory map used by the tests:
 
@@ -155,16 +154,6 @@ Memory map used by the tests:
 | `0x00000000` | instruction memory | `.text` |
 | `0x00010000` | data memory | `.data`, `.rodata`, `.bss`. The C stack grows down from `0x00011000`. |
 
-### Unit testbenches
-
-```bash
-iverilog -g2012 -o alu_tb unit_tb/ALU_tb.v rtl/ALU.v && vvp alu_tb
-iverilog -g2012 -o cu_tb  unit_tb/ControlUnit_tb.v rtl/ControlUnit.v && vvp cu_tb
-```
-
-Both are self-checking and report `ALL TESTS PASSED`.
-
----
 
 ## Physical design (RTL to GDSII)
 
@@ -247,13 +236,7 @@ make DESIGN_CONFIG=./designs/nangate45/RV32I/config.mk gui_final   # view the la
 | Global route | 7,984 | 14,160.2 | 0.099 | 0.083 | 6.29 |
 | **Final** | **7,984** | **14,160.2** | **0.133** | **0.082** | **6.18** |
 
-Power rises at CTS because the clock tree is inserted there. Before CTS the clock is ideal.
 
-### Observations
-
-- **The register file dominates.** About 1,000 of the 1,055 flip-flops are the 32 × 32 register file. Its two 32:1 read ports synthesize to roughly 2,500 `MUX2_X1` cells (about 4,600 µm², a third of the logic area). Sequential cells alone are 34 % of the area and 43 % of the power. A register-file SRAM macro or a latch-based register file would shrink both.
-- **The critical path runs through the instruction interface.** The worst setup path starts at the `imem_rdata` input, passes through decode, the immediate generator and the next-PC adder, and ends at the `PC` register. Because the core is single-cycle, the full fetch-decode-execute-writeback path has to fit in one period, together with the 0.6 ns external I/O budget at each end.
-- **Routing was easy at 40 % utilization.** Detailed routing converged to zero DRCs in 5 iterations. Utilization could be raised to shrink the die.
 
 ### Layout views
 
@@ -277,24 +260,8 @@ Power rises at CTS because the clock tree is inserted there. Before CTS the cloc
 | `pd/reports/synth_stat.txt` | synthesis cell and area breakdown |
 | `pd/logs/*.json` | per-stage metrics |
 
-The DEF, ODB and SPEF files are not included because of their size. Re-running the flow regenerates them.
 
 ---
-
-## Limitations
-
-- **Memories are not part of the layout.** The core expects external instruction and data memories with combinational reads. A real chip would need SRAM macros, and a synchronous-read SRAM would require a pipeline stage or a fetch cycle.
-- **I/O constraints are estimates.** The 20 % input and output delays stand in for real memory timing.
-- **One corner, estimated activity.** Timing is at the typical Nangate45 corner only. Power uses default switching activity, not a simulation trace.
-- **Not covered:** exceptions and CSRs (Zicsr), misaligned accesses, `fence.i`, and gate-level simulation of the final netlist. LVS is not run by the default ORFS flow.
-
-## Future work
-
-- A 5-stage pipelined version with forwarding and hazard detection, to raise the clock frequency
-- A clock-period sweep to plot area and power against frequency
-- Gate-level simulation of `6_final.v` with the `riscv-tests` suite
-- An SRAM macro for the register file and the memories
-- Zicsr and trap handling
 
 ## References
 
