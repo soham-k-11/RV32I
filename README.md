@@ -55,18 +55,11 @@ docs/images/           layout screenshots produced by ORFS
 
 The core is a classic single-cycle datapath. Each instruction is fetched, decoded, executed and written back in one clock cycle.
 
-```
-            +--------+   instr   +-------------+
-  PC ------>| imem   |---------->| ControlUnit |--- control signals
-  |         +--------+           +-------------+
-  |                     +---------+      +-----+
-  |                     | RegFile |-rs1->| ALU |--- Result --> dmem_addr / writeback
-  |                     |         |-rs2->|     |
-  |                     +---------+      +-----+
-  |          ImmGen ----------- imm ------^  |less, zero
-  |                                          v
-  +<--- NextPC = (PCBsrc ? rs1 : PC) + (PCAsrc ? imm : 4) <--- BranchUnit
-```
+![Single-cycle RV32I datapath](docs/images/datapath.png)
+
+*Single-cycle RV32I datapath. Figure: "Circuit diagram of a single-cycle CPU", from [Lab 11: RV32I Single Cycle CPU](https://nju-projectn.github.io/dlco-lecture-note/en/exp/11.html), NJU Digital Logic and Computer Organization lab notes, © 2022 Wei Wang, Haijun Wu, Lu Chen. Used under [CC BY-NC-SA 3.0](http://creativecommons.org/licenses/by-nc-sa/3.0/cn/).*
+
+The module and signal names in this design follow the figure: `PCAsrc`/`PCBsrc`, `ALUAsrc`/`ALUBsrc`, `ExtOp`, `MemOp`, `MemtoReg` and so on. The figure shows the memories inside the CPU, as in `single_cycle_unified/`. In the PD version (`rtl/`), the instruction and data memories sit outside the core, and the core handles load/store byte alignment itself (see [Two versions](#two-versions)).
 
 - **Decode.** `ControlUnit` generates `ExtOp`, `RegWr`, `ALUAsrc`, `ALUBsrc`, `ALUctr`, `Branch`, `MemtoReg`, `MemWr`, `MemOp` and `Halt` from `opcode`, `funct3` and `funct7`.
 - **ALU.** A 4-bit `ALUctr` encodes `{funct7[5], funct3}` directly for R- and I-type operations. `1111` passes B through, for `lui`. Branch comparisons reuse the subtract, `slt` and `sltu` operations. The `zero` and `less` flags drive the `BranchUnit`.
@@ -312,4 +305,6 @@ The DEF, ODB and SPEF files are not included because of their size. Re-running t
 
 ## License
 
-[MIT](LICENSE)
+The code in this repository is released under the [MIT](LICENSE) license.
+
+`docs/images/datapath.png` is not covered by the MIT license. It is from the NJU Digital Logic and Computer Organization lab notes and is licensed under [CC BY-NC-SA 3.0 CN](http://creativecommons.org/licenses/by-nc-sa/3.0/cn/). See the credit under the figure.
