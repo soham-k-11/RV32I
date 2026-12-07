@@ -1,0 +1,41 @@
+Yosys 0.67+ (git sha1 b88b73a99, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Using ABC speed script.
+Extracting clock period from SDC file: ./results/nangate45/RV32I/base/clock_period.txt
+Setting clock period to 3.0
+1. Executing Liberty frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+2. Executing Liberty frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+3. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/ALU.v
+4. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/BranchUnit.v
+5. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/ControlUnit.v
+6. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/ImmGen.v
+7. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/PCreg.v
+8. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/RV32I.v
+9. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I/RegFile.v
+10. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/cells_clkgate.v
+11. Executing HIERARCHY pass (managing design hierarchy).
+12. Executing AST frontend in derive mode using pre-parsed AST for module `\RV32I'.
+12.1. Analyzing design hierarchy..
+12.2. Executing AST frontend in derive mode using pre-parsed AST for module `\BranchUnit'.
+12.3. Executing AST frontend in derive mode using pre-parsed AST for module `\ALU'.
+12.4. Executing AST frontend in derive mode using pre-parsed AST for module `\ImmGen'.
+12.5. Executing AST frontend in derive mode using pre-parsed AST for module `\RegFile'.
+12.6. Executing AST frontend in derive mode using pre-parsed AST for module `\ControlUnit'.
+12.7. Executing AST frontend in derive mode using pre-parsed AST for module `\PCreg'.
+12.8. Analyzing design hierarchy..
+12.9. Analyzing design hierarchy..
+13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module ControlUnit because it contains processes (run 'proc' command first).
+Warning: Ignoring module RegFile because it contains processes (run 'proc' command first).
+Warning: Ignoring module ImmGen because it contains processes (run 'proc' command first).
+Warning: Ignoring module ALU because it contains processes (run 'proc' command first).
+Warning: Ignoring module BranchUnit because it contains processes (run 'proc' command first).
+Warning: Ignoring module RV32I because it contains processes (run 'proc' command first).
+Warning: Ignoring module PCreg because it contains processes (run 'proc' command first).
+14. Executing RTLIL backend.
+Warnings: 7 unique messages, 7 total
+End of script. Logfile hash: 476128e1e1, time: 0.10s, user: 0.06s, system: 0.01s, MEM: 39.45 MB peak
+Yosys 0.67+ (git sha1 b88b73a99, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 67% 4x read_liberty (0 sec), 17% 16x read_verilog (0 sec), ...
+Elapsed time: 0:00.11[h:]min:sec. CPU time: user 0.08 sys 0.02 (84%). Peak memory: 43708KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+1_1_yosys_canonicalize    .rtlil          0             42 7a9b750674934c66fa57

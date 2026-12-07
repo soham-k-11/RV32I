@@ -1,0 +1,15 @@
+# test build outputs
+build/
+*.vcd
+*.vvp
+*.sim
+alu_tb
+cu_tb
+
+# official test suite (clone separately, see README)
+riscv-tests/
+
+# large PD intermediates
+*.odb
+*.spef
+*.def

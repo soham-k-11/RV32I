@@ -1,0 +1,76 @@
+[2026-12-08 00:38:06.645] [miter_logger] [info] MiterStrategy::run starting
+[2026-12-08 00:38:06.645] [miter_logger] [info] Collecting POs for design 0: RV32I
+
+[2026-12-08 00:38:06.656] [miter_logger] [info] Collected 2177 PIs for design 0
+
+[2026-12-08 00:38:06.656] [miter_logger] [info] Collected 2212 POs for design 0
+
+[2026-12-08 00:38:06.656] [miter_logger] [info] design 0 PI summary by model/term (2177 total terminals, 7 unique rows):
+| Model     | Term       | Count |
+|-----------|------------|-------|
+| DFF_X1    | Q          |  1055 |
+| DFF_X1    | QN         |  1055 |
+| RV32I     | dmem_rdata |    32 |
+| RV32I     | imem_rdata |    32 |
+| LOGIC0_X1 | Z          |     1 |
+| RV32I     | clk        |     1 |
+| RV32I     | reset      |     1 |
+
+[2026-12-08 00:38:06.656] [miter_logger] [info] design 0 PO summary by model/term (2212 total terminals, 8 unique rows):
+| Model  | Term       | Count |
+|--------|------------|-------|
+| DFF_X1 | CK         |  1055 |
+| DFF_X1 | D          |  1055 |
+| RV32I  | dmem_addr  |    32 |
+| RV32I  | dmem_wdata |    32 |
+| RV32I  | imem_addr  |    32 |
+| RV32I  | dmem_wstrb |     4 |
+| RV32I  | Halt       |     1 |
+| RV32I  | dmem_we    |     1 |
+
+[2026-12-08 00:38:06.656] [miter_logger] [info] Collecting POs for design 1: RV32I
+
+[2026-12-08 00:38:06.666] [miter_logger] [info] Collected 2177 PIs for design 1
+
+[2026-12-08 00:38:06.666] [miter_logger] [info] Collected 2212 POs for design 1
+
+[2026-12-08 00:38:06.666] [miter_logger] [info] design 1 PI summary by model/term (2177 total terminals, 7 unique rows):
+| Model     | Term       | Count |
+|-----------|------------|-------|
+| DFF_X1    | Q          |  1055 |
+| DFF_X1    | QN         |  1055 |
+| RV32I     | dmem_rdata |    32 |
+| RV32I     | imem_rdata |    32 |
+| LOGIC0_X1 | Z          |     1 |
+| RV32I     | clk        |     1 |
+| RV32I     | reset      |     1 |
+
+[2026-12-08 00:38:06.666] [miter_logger] [info] design 1 PO summary by model/term (2212 total terminals, 8 unique rows):
+| Model  | Term       | Count |
+|--------|------------|-------|
+| DFF_X1 | CK         |  1055 |
+| DFF_X1 | D          |  1055 |
+| RV32I  | dmem_addr  |    32 |
+| RV32I  | dmem_wdata |    32 |
+| RV32I  | imem_addr  |    32 |
+| RV32I  | dmem_wstrb |     4 |
+| RV32I  | Halt       |     1 |
+| RV32I  | dmem_we    |     1 |
+
+[2026-12-08 00:38:06.666] [miter_logger] [info] normalizeInputs: starting
+[2026-12-08 00:38:06.667] [miter_logger] [info] size of common inputs: 2177
+[2026-12-08 00:38:06.667] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-08 00:38:06.667] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-08 00:38:06.668] [miter_logger] [info] normalizeOutputs: starting
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of common outputs: 2212
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of diff0 outputs: 0
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of diff1 outputs: 0
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of PIs in circuit 0: 2177
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of PIs in circuit 1: 2177
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of POs in circuit 0: 2212
+[2026-12-08 00:38:06.669] [miter_logger] [info] size of POs in circuit 1: 2212
+[2026-12-08 00:38:06.788] [miter_logger] [info] Building miter expression
+[2026-12-08 00:38:06.788] [miter_logger] [info] Finished building miter expression
+[2026-12-08 00:38:06.788] [miter_logger] [info] SAT solver starting
+[2026-12-08 00:38:06.788] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-12-08 00:38:06.788] [miter_logger] [info] Circuits are IDENTICAL

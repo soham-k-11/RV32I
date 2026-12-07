@@ -1,0 +1,20 @@
+OpenROAD 26Q3-771-g7cfb2105c9 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+[INFO ODB-0227] LEF file: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+link_design RV32I
+read_sdc ./results/nangate45/RV32I/base/1_2_yosys.sdc
+source /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 14074 um^2 100% utilization.
+write_db ./results/nangate45/RV32I/base/1_synth.odb
+write_sdc -no_timestamp ./results/nangate45/RV32I/base/1_synth.sdc
+Elapsed time: 0:00.28[h:]min:sec. CPU time: user 0.23 sys 0.02 (90%). Peak memory: 127680KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+1_synth                   .odb            0            124 ffbca98d650c3bbdece5
+1_synth                   .sdc                             860f3dd4cc94718afda1
