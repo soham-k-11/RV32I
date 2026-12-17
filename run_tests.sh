@@ -10,6 +10,7 @@
 # Settings (override with environment variables):
 #   RTL_DIR    folder with your processor design    (default: rtl)
 #   SIM_DIR    simulation-only wrapper and memories (default: sim)
+#   TB         top-level testbench                  (default: tb/tb_top.v)
 #   RISCV_TESTS path to a riscv-tests checkout      (default: riscv-tests)
 #   CROSS      toolchain prefix                     (default: riscv64-unknown-elf-)
 
@@ -18,6 +19,7 @@ cd "$(dirname "$0")"
 
 RTL_DIR=${RTL_DIR:-rtl}
 SIM_DIR=${SIM_DIR:-sim}
+TB=${TB:-tb/tb_top.v}
 RISCV_TESTS=${RISCV_TESTS:-riscv-tests}
 CROSS=${CROSS:-riscv64-unknown-elf-}
 BUILD=build
@@ -58,7 +60,7 @@ run_test () {     # $1 = test name
     iverilog -g2012 -o "$BUILD/$name.sim" \
         -P tb_top.PROG=\"$BUILD/$name.text.hex\" \
         -P tb_top.DATA=\"$BUILD/$name.data.hex\" \
-        $RTL_FILES $SIM_FILES tb/tb_top.v 2> "$BUILD/$name.compile.log" || {
+        $RTL_FILES $SIM_FILES "$TB" 2> "$BUILD/$name.compile.log" || {
             echo "COMPILE  $name (see $BUILD/$name.compile.log)"; return 1; }
     vvp -n "$BUILD/$name.sim" | grep -E "^(PASS|FAIL|TIMEOUT)|^  x" \
         | sed "s#$BUILD/\($name\)\.text\.hex#\1#"
