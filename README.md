@@ -1,6 +1,6 @@
-# RV32I Single-Cycle Processor: RTL to GDSII
+# RV32I Processors: Single-Cycle and 5-Stage Pipelined, RTL to GDSII
 
-A single-cycle RISC-V RV32I core written in Verilog. It is verified against the official `riscv-tests` suite and taken through a full physical-design flow to a routed, DRC-clean GDSII layout on the **Nangate45** (45 nm) open PDK using **OpenROAD-flow-scripts (ORFS)**.
+Two RISC-V RV32I cores written in Verilog: a single-cycle core and a 5-stage pipelined core. Both are verified against the official `riscv-tests` suite and taken through a full physical-design flow to a routed, DRC-clean GDSII layout on the **Nangate45** (45 nm) open PDK using **OpenROAD-flow-scripts (ORFS)**. A clock sweep of both cores shows how much pipelining actually helps.
 
 ![Final layout](docs/images/final_all.webp)
 
@@ -16,6 +16,8 @@ A single-cycle RISC-V RV32I core written in Verilog. It is verified against the 
 | **Sign-off** | 0 setup and hold violations, 0 DRC, 0 antenna, 0 slew/cap/fanout violations |
 | **Area** | 14,160 µm² of standard cells on a 189.6 × 189.6 µm die (40.6 % utilization) |
 | **Power** | 6.18 mW total (default switching activity) |
+| **Pipelined core** | 46 / 46 tests pass. Closes at **1.7 ns (588 MHz)**, against 2.4 ns (417 MHz) for the single-cycle core |
+| **Pipelining result** | **1.20× faster** on a compiled C program, for 1.29× the area and 1.70× the energy ([details](#does-pipelining-help)) |
 
 ---
 
@@ -46,7 +48,13 @@ pd/
   reports/             timing, area, power, CTS, routing and DRC reports
   results/             final GDS, netlist and SDC, plus the post-synthesis netlist
   logs/                per-stage tool logs and JSON metrics
-docs/images/           layout screenshots produced by ORFS
+Pipelined/              5-stage pipelined core
+  RTL/                 p_RV32I.v (top), p_HazardUnit.v, p_ControlUnit.v and the datapath blocks
+  Sim/                 SoC wrapper and simulation memories
+  tb/tb_top.v          testbench for the pipelined core
+  pd/                  ORFS config, reports, results and logs (1.7 ns run)
+docs/images/           layout screenshots produced by ORFS (pipelined/ for the pipelined core)
+docs/clock_sweep.csv   clock-sweep results for both cores
 ```
 
 ---
@@ -99,6 +107,9 @@ git clone https://github.com/riscv-software-src/riscv-tests.git
 ./run_tests.sh own          # only tests/own
 ./run_tests.sh official     # only riscv-tests rv32ui
 ./run_tests.sh add jalr     # chosen tests
+
+# the same tests on the pipelined core
+RTL_DIR=Pipelined/RTL SIM_DIR=Pipelined/Sim TB=Pipelined/tb/tb_top.v ./run_tests.sh
 ```
 
 The script compiles each test with GCC (`-march=rv32i`), converts `.text` and `.data` to hex, and simulates `rtl/` + `sim/` + `tb/` in Icarus Verilog. Each test ends with `ecall`. The testbench then checks register `gp` (x3): `1` means pass, and `2N+1` means sub-test N failed. On failure it prints all registers.
@@ -260,6 +271,91 @@ make DESIGN_CONFIG=./designs/nangate45/RV32I/config.mk gui_final   # view the la
 | `pd/reports/synth_stat.txt` | synthesis cell and area breakdown |
 | `pd/logs/*.json` | per-stage metrics |
 
+
+---
+
+## 5-stage pipelined core
+
+`Pipelined/RTL/` is a classic 5-stage pipeline (IF, ID, EX, MEM, WB), following the design in Harris & Harris. It has the same memory interface as the single-cycle core.
+
+- **Forwarding.** `p_HazardUnit` forwards results from MEM and WB to both ALU operands in EX.
+- **Load-use stall.** An instruction that needs a load result still in EX waits one cycle.
+- **Branches and jumps** are resolved in EX. A taken branch, `jal` or `jalr` flushes the two instructions behind it, a 2-cycle penalty.
+- **Register file** writes on the falling clock edge, so WB and ID can use the same register in one cycle.
+- **Halt.** `ecall`/`ebreak` stops fetch and lets older instructions finish before `Halt` rises.
+
+All 46 tests pass. Stalls and flushes cost extra cycles:
+
+| Program | Single-cycle cycles | Pipelined cycles | Ratio (pipelined CPI) |
+|---|---|---|---|
+| `programs.c` | 16,553 | 19,457 | 1.175 |
+| All 46 tests | 28,882 | 33,254 | 1.151 |
+
+### Physical design
+
+Same platform, flow and constraint style as the single-cycle core. The run in `Pipelined/pd/` uses its fastest closing clock, 1.7 ns.
+
+```bash
+# inside an ORFS checkout (copy the core only, not Pipelined/Sim)
+mkdir -p flow/designs/src/RV32I_pipelined flow/designs/nangate45/RV32I_pipelined
+cp <this-repo>/Pipelined/RTL/*.v     flow/designs/src/RV32I_pipelined/
+cp <this-repo>/Pipelined/pd/orfs/*   flow/designs/nangate45/RV32I_pipelined/
+cd flow && make DESIGN_CONFIG=./designs/nangate45/RV32I_pipelined/config.mk
+```
+
+| Metric | Value |
+|---|---|
+| Clock period | **1.7 ns (588 MHz)** |
+| Worst setup / hold slack (post-route) | +0.008 ns / +0.099 ns |
+| WNS / TNS | 0 / 0 |
+| DRC, antenna, slew, cap, fanout violations | 0 |
+| Standard cell area | 19,971 µm² |
+| Die size | 213.7 × 213.7 µm (45.0 % utilization) |
+| Flip-flops | 1,558 |
+| Clock skew | 0.050 ns |
+| Total power | 16.53 mW (sequential 6.57, combinational 2.81, clock 7.15) |
+
+![Pipelined layout](docs/images/pipelined/final_all.webp)
+
+---
+
+## Does pipelining help?
+
+Pipelining raises the clock frequency but adds stall and flush cycles. The fair measure is execution time, **cycles × clock period**, with each core at its **fastest clean clock**.
+
+### Clock sweep
+
+Both cores were run through the full flow at several clock periods, with nothing else changed. Full results are in [`docs/clock_sweep.csv`](docs/clock_sweep.csv).
+
+| Period (ns) | Single-cycle setup slack (ns) | Pipelined setup slack (ns) |
+|---|---|---|
+| 3.0 | +0.133 | +0.601 |
+| 2.7 | +0.080 | |
+| 2.4 | **+0.019** ✔ fastest | |
+| 2.1 | −0.187 ✘ | |
+| 2.0 | | +0.028 |
+| 1.8 | −0.425 ✘ | |
+| 1.7 | | **+0.008** ✔ fastest |
+| 1.55 | | −0.139 ✘ |
+| 1.4 | | −0.309 ✘ |
+
+The first single-cycle 2.4 ns run had two small max-capacitance violations, about 5 % over the limit, which appeared only after detailed routing. Rerunning with `CAP_MARGIN=20` cleared them with no loss of slack, and the comparison uses that clean run. The pipelined 1.7 ns run had no violations.
+
+### Result
+
+| | Single-cycle @ 2.4 ns | Pipelined @ 1.7 ns | Pipelined vs single-cycle |
+|---|---|---|---|
+| Clock frequency | 417 MHz | 588 MHz | **1.41× higher** |
+| Cycles for `programs.c` | 16,553 | 19,457 | 1.175× more |
+| Execution time, `programs.c` | 39.7 µs | 33.1 µs | **1.20× faster** |
+| Execution time, all 46 tests | 69.3 µs | 56.5 µs | **1.23× faster** |
+| Standard cell area | 15,469 µm² | 19,971 µm² | 1.29× larger |
+| Power | 8.09 mW | 16.53 mW | 2.04× higher |
+| Energy for `programs.c` | 321 nJ | 547 nJ | 1.70× higher |
+
+**Pipelining makes the core about 20 % faster on real code**, at the cost of 29 % more area and 70 % more energy. Energy uses default switching activity, so it is an estimate.
+
+The gain is 1.41× and not closer to 5× because the stages are unbalanced. The critical path is all in EX: forwarding compare, forwarding mux, ALU, branch decision, then the flush of the IF/ID and ID/EX registers. Each stage also pays a fixed flip-flop and clock-skew overhead, which is a bigger share of a 1.7 ns cycle. The extra ~500 pipeline flip-flops make the clock tree 43 % of total power.
 
 ---
 

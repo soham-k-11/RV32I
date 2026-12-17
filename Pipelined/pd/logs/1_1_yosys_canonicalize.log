@@ -1,0 +1,45 @@
+Yosys 0.67+ (git sha1 b88b73a99, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Using ABC speed script.
+Extracting clock period from SDC file: ./results/nangate45/RV32I_pipelined/p1.7/clock_period.txt
+Setting clock period to 1.7
+1. Executing Liberty frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+2. Executing Liberty frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+3. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_ALU.v
+4. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_BranchUnit.v
+5. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_ControlUnit.v
+6. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_HazardUnit.v
+7. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_ImmGen.v
+8. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_PCreg.v
+9. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_RV32I.v
+10. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_RegFile.v
+11. Executing Verilog-2005 frontend: /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/platforms/nangate45/cells_clkgate.v
+12. Executing HIERARCHY pass (managing design hierarchy).
+13. Executing AST frontend in derive mode using pre-parsed AST for module `\p_RV32I'.
+13.1. Analyzing design hierarchy..
+13.2. Executing AST frontend in derive mode using pre-parsed AST for module `\p_HazardUnit'.
+13.3. Executing AST frontend in derive mode using pre-parsed AST for module `\p_BranchUnit'.
+Warning: reg '\PCmuxE' is assigned in a continuous assignment at /home/sohamkul05/VLSI/OpenROAD-flow-scripts/flow/designs/src/RV32I_pipelined/p_BranchUnit.v:11.12-11.51.
+13.4. Executing AST frontend in derive mode using pre-parsed AST for module `\p_ALU'.
+13.5. Executing AST frontend in derive mode using pre-parsed AST for module `\p_ImmGen'.
+13.6. Executing AST frontend in derive mode using pre-parsed AST for module `\p_RegFile'.
+13.7. Executing AST frontend in derive mode using pre-parsed AST for module `\p_ControlUnit'.
+13.8. Executing AST frontend in derive mode using pre-parsed AST for module `\p_PCreg'.
+13.9. Analyzing design hierarchy..
+13.10. Analyzing design hierarchy..
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module p_ControlUnit because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_RegFile because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_ImmGen because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_ALU because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_BranchUnit because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_HazardUnit because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_RV32I because it contains processes (run 'proc' command first).
+Warning: Ignoring module p_PCreg because it contains processes (run 'proc' command first).
+15. Executing RTLIL backend.
+Warnings: 9 unique messages, 9 total
+End of script. Logfile hash: 89cfaff4f7, time: 0.07s, user: 0.05s, system: 0.00s, MEM: 40.30 MB peak
+Yosys 0.67+ (git sha1 b88b73a99, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 67% 4x read_liberty (0 sec), 12% 18x read_verilog (0 sec), ...
+Elapsed time: 0:00.08[h:]min:sec. CPU time: user 0.07 sys 0.01 (99%). Peak memory: 44400KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+1_1_yosys_canonicalize    .rtlil          0             43 629306159f3076b0ed41

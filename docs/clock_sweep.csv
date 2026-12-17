@@ -1,0 +1,13 @@
+design,clock_period_ns,cap_margin_pct,setup_ws_ns,setup_tns_ns,hold_ws_ns,stdcell_area_um2,utilization,power_mw,drc_errors,max_cap_violations,timing_met,clean_signoff
+single_cycle,3.0,0,0.133,0.00,0.082,14160,0.406,6.18,0,0,yes,yes
+single_cycle,2.7,0,0.080,0.00,0.082,14353,0.411,6.94,0,2,yes,no
+single_cycle,2.4,0,0.019,0.00,0.083,15389,0.441,8.04,0,2,yes,no
+single_cycle,2.4,20,0.019,0.00,0.083,15469,0.443,8.09,0,0,yes,yes
+single_cycle,2.1,0,-0.187,-3.10,0.083,15790,0.453,9.36,0,1,no,no
+single_cycle,1.8,0,-0.425,-10.03,0.083,16748,0.480,11.16,0,0,no,no
+pipelined,3.0,0,0.601,0.00,0.098,18830,0.424,9.28,0,5,yes,no
+pipelined,2.0,0,0.028,0.00,0.097,18944,0.427,13.71,0,1,yes,no
+pipelined,1.7,0,0.008,0.00,0.099,19971,0.450,16.53,0,0,yes,yes
+pipelined,1.7,20,-0.012,-0.38,0.092,19959,0.449,16.56,0,0,no,no
+pipelined,1.55,0,-0.139,-38.56,0.093,20350,0.458,18.35,0,1,no,no
+pipelined,1.4,0,-0.309,-93.64,0.093,20388,0.459,20.06,0,1,no,no
