@@ -8,7 +8,7 @@ Two RISC-V RV32I cores written in Verilog: a single-cycle core and a 5-stage pip
 
 | | |
 |---|---|
-| **ISA** | RV32I base integer: 37 instructions plus `fence`, `ecall` and `ebreak` |
+| **ISA** | RV32I base integer: 37 instructions plus `ecall` |
 | **Microarchitecture** | Single cycle (CPI = 1), Harvard memory interface |
 | **Verification** | **46 / 46 tests pass**: 41 official `rv32ui` tests, 5 hand-written tests and a compiled C program |
 | **Technology** | Nangate45 (FreePDK45), ORFS / OpenROAD / Yosys |
